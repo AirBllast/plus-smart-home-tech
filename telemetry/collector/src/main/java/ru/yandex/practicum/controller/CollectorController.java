@@ -21,23 +21,16 @@ public class CollectorController {
 
     @PostMapping("/sensors")
     public void collectSensorEvent(@Valid @RequestBody SensorEvent sensor) {
-        try {
-            log.info("POST /events/sensors — Получено событие sensorEvent: {}", sensor);
-            collectorService.collectSensorEvent(sensor);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        log.info("POST /events/sensors — Получено событие sensorEvent: {}", sensor);
+        collectorService.collectSensorEvent(sensor);
+
 
     }
 
     @PostMapping("/hubs")
     public void collectHubEvent(@Valid @RequestBody HubEvent hub) {
-        try {
-            log.info("POST /events/hubs — Получено событие hubEvent: {}", hub);
-            collectorService.collectHubEvent(hub);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        log.info("POST /events/hubs — Получено событие hubEvent: {}", hub);
+        collectorService.collectHubEvent(hub);
     }
 
 }

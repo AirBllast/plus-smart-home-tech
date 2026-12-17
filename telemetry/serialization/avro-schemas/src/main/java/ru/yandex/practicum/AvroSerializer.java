@@ -19,13 +19,15 @@ public class AvroSerializer implements Serializer<SpecificRecordBase> {
     @Override
     public byte[] serialize(String topic, SpecificRecordBase specificRecordBase) {
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] result = null;
+            encoder = encoderFactory.binaryEncoder(out, encoder);
             if (specificRecordBase != null) {
                 DatumWriter<SpecificRecordBase> writer = new SpecificDatumWriter<>(specificRecordBase.getSchema());
-                encoder = encoderFactory.binaryEncoder(out, encoder);
                 writer.write(specificRecordBase, encoder);
                 encoder.flush();
+                result = out.toByteArray();
             }
-            return out.toByteArray();
+            return result;
         } catch (IOException exp) {
             throw new SerializationException("Ошибка сериализации данных для топика [" + topic + "]", exp);
         }
